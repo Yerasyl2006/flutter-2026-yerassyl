@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "SaparGo Lab2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "tripId",
+      "value": "__run_create_first__"
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalogue search",
+      "request": {
+        "method": "GET",
+        "url": "https://countries.dev/name/kazakhstan"
+      }
+    },
+    {
+      "name": "List trips",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/trips"
+      }
+    },
+    {
+      "name": "Create trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"countryCode\": \"JP\",\n  \"countryName\": \"Japan\",\n  \"startDate\": \"2027-01-01T00:00:00.000\",\n  \"endDate\": \"2027-01-07T00:00:00.000\",\n  \"budget\": 500000,\n  \"notes\": \"Tokyo\",\n  \"status\": \"planned\",\n  \"rating\": 0\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Created\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"tripId\", String(pm.response.json().id));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get trip",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/trips/{{tripId}}"
+      }
+    },
+    {
+      "name": "Update trip",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/trips/{{tripId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"countryCode\": \"JP\",\n  \"countryName\": \"Japan\",\n  \"startDate\": \"2027-01-01T00:00:00.000\",\n  \"endDate\": \"2027-01-07T00:00:00.000\",\n  \"budget\": 600000,\n  \"notes\": \"Updated\",\n  \"status\": \"booked\",\n  \"rating\": 4\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete trip",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/trips/{{tripId}}"
+      }
+    }
+  ]
+}

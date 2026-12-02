@@ -1,0 +1,16 @@
+SaparGo — Lab 2
+
+Chrome с настоящими API:
+  run-chrome.cmd
+Скрипт запускает локальный json-server. Каталог поступает из countries.dev, поездки сохраняются в backend/db.json.
+
+Без интернета, для защиты:
+  powershell -ExecutionPolicy Bypass -File tool/run-web.ps1 -Fakes
+Либо:
+  flutter run -d chrome --dart-define=USE_FAKES=true
+
+Вход: корректная почта и пароль от 6 символов. Для демонстрации: student@example.com / travel123.
+
+README.md содержит команды и чек-лист, docs/DEFENCE.md — подготовку к защите.
+Актуальные APK — в release/. Offline-сборка не выдаётся за production.
+Индивидуальный формат, выбранный API, GitHub-публикации и проверка настоящего телефона требуют фактического подтверждения.

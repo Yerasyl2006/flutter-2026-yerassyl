@@ -1,0 +1,18 @@
+SaparGo network verification — 2026-12-02
+
+Earlier successful execution of the real HTTP repository round trip:
+00:00 +0: Real public catalogue and configured CRUD round trip
+00:01 +1: All tests passed!
+
+Postman verification performed afterwards: catalogue 200, create 201, get 200,
+update 200, delete 200, final list 200. Actual screenshots: docs/evidence/.
+
+Latest rerun in the Codex Windows sandbox: flutter_tester terminated with native
+status -1073741816 (0xC0000008), without a Dart assertion or HTTP error.
+A standalone dart:io HTTPS probe also terminated with the same native status;
+6 offline Trip model tests passed and PowerShell HTTPS returned 200.
+This establishes a local Dart networking runtime failure; its exact native cause
+has not been established. The final configurable test has not completed again
+in this sandbox. Its static analysis reports No issues found.
+
+Hosted HTTPS CRUD remains unverified until MockAPI authentication and setup.

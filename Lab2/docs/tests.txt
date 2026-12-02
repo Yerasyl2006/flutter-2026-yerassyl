@@ -1,0 +1,65 @@
+00:00 +0: loading C:/dev/Lab2/test/core/api/api_client_test.dart
+00:00 +0: C:/dev/Lab2/test/core/api/api_client_test.dart: 404 maps to NotFound
+00:00 +1: C:/dev/Lab2/test/core/api/api_client_test.dart: 500 maps to ServerException with status
+00:00 +2: C:/dev/Lab2/test/core/api/api_client_test.dart: 401 maps to Unauthorized
+00:00 +3: C:/dev/Lab2/test/core/api/api_client_test.dart: 400 maps to ValidationException
+00:00 +4: C:/dev/Lab2/test/core/api/api_client_test.dart: SocketException maps to NoConnection
+00:00 +5: C:/dev/Lab2/test/core/api/api_client_test.dart: Malformed JSON maps to BadResponse
+00:00 +6: C:/dev/Lab2/test/core/api/api_client_test.dart: Timeout includes waiting for response
+00:00 +7: C:/dev/Lab2/test/core/api/api_client_test.dart: Create sends JSON and accepts 201
+00:00 +8: C:/dev/Lab2/test/core/api/api_client_test.dart: Delete accepts empty 204
+00:00 +9: C:/dev/Lab2/test/core/api/api_client_test.dart: Bearer token is added only by the authenticated API client
+00:00 +10: C:/dev/Lab2/test/core/api/api_client_test.dart: Public API client does not forward the stored token
+00:00 +11: C:/dev/Lab2/test/features/catalogue/data/http_country_repository_test.dart: Offline catalogue returns matching cached query and stale flag
+00:00 +12: C:/dev/Lab2/test/features/catalogue/data/http_country_repository_test.dart: Offline catalogue never uses another search cache
+00:00 +13: C:/dev/Lab2/test/features/catalogue/data/http_country_repository_test.dart: Catalogue malformed field reports model context
+00:00 +14: C:/dev/Lab2/test/features/catalogue/data/http_country_repository_test.dart: Catalogue starts at documented /countries endpoint
+00:00 +15: C:/dev/Lab2/test/features/catalogue/data/http_country_repository_test.dart: Bad response includes the exact Country field
+00:00 +16: C:/dev/Lab2/test/features/catalogue/data/http_country_repository_test.dart: Bad nested response includes the exact flags field
+00:00 +17: C:/dev/Lab2/test/features/catalogue/models/country_flags_test.dart: Flags round trip
+00:00 +18: C:/dev/Lab2/test/features/catalogue/models/country_flags_test.dart: Flags reject wrong field type
+00:00 +19: C:/dev/Lab2/test/features/catalogue/models/country_test.dart: Country round trips nested flags and languages
+00:00 +20: C:/dev/Lab2/test/features/catalogue/models/country_test.dart: Country rejects wrong population type
+00:00 +21: C:/dev/Lab2/test/features/catalogue/models/country_test.dart: Country accepts missing optional fields
+00:01 +22: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:01 +23: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:01 +24: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:01 +25: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:01 +26: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:01 +27: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:01 +28: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:01 +29: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +30: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +31: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +32: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +33: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +34: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +35: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +36: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +37: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +38: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:02 +39: C:/dev/Lab2/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue error shows status and Retry recovers
+00:03 +40: C:/dev/Lab2/test/features/collection/screens/collection_screen_test.dart: Collection error shows Retry and recovers to empty
+00:05 +41: C:/dev/Lab2/test/features/collection/screens/collection_screen_test.dart: Delete confirmation is unique and the request shows a disabled progress state
+00:05 +42: C:/dev/Lab2/test/features/collection/screens/collection_screen_test.dart: Delete confirmation is unique and the request shows a disabled progress state
+00:05 +43: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +44: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +45: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +46: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +47: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +48: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +49: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +50: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +51: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +52: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:05 +53: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:06 +54: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:06 +55: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:06 +56: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:06 +57: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Dirty form asks before leaving
+00:07 +58: C:/dev/Lab2/test/features/profile/screens/login_screen_test.dart: Invalid email and short password show field errors without a session
+00:07 +59: C:/dev/Lab2/test/features/profile/screens/login_screen_test.dart: Invalid email and short password show field errors without a session
+00:07 +60: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: A clean form leaves without a discard dialog
+00:08 +61: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: End date before start date is rejected at the field
+00:08 +62: C:/dev/Lab2/test/features/collection/screens/trip_form_screen_test.dart: Saving a dirty valid form returns the item without asking to discard
+00:08 +63: All tests passed!

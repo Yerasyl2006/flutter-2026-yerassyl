@@ -1,0 +1,7 @@
+Unhandled exception:
+FormatException: Trip.startDate: неверная дата ISO 8601
+#0      JsonFields.date (package:tripfolio/core/json_fields.dart:24:7)
+#1      new Trip.fromJson (package:tripfolio/features/collection/models/trip.dart:33:27)
+#2      main (file:///C:/dev/Lab2/tool/crash_example.dart:4:8)
+#3      _delayEntrypointInvocation.<anonymous closure> (dart:isolate-patch/isolate_patch.dart:315:19)
+#4      _RawReceivePort._handleMessage (dart:isolate-patch/isolate_patch.dart:194:12)

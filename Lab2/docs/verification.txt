@@ -1,0 +1,12 @@
+Verification 2026-12-02
+flutter analyze --no-pub: No issues found! (30.4s).
+dart format lib test tool: 73 files, 0 changed.
+63 offline tests passed; runner 00:08; complete command 15.24s.
+Layer and structure checks passed.
+Real public catalogue and local HTTP CRUD smoke test passed: network-verification.txt.
+Signed offline Android APK and per-version symbols created; signature logs in docs/.
+README images regenerated with Flutter renderer, not a physical phone.
+No physical-phone, mobile-network, camera-permission or kill/reopen proof.
+Production HTTPS host and actual GitHub Releases still require user account/configuration.
+Postman collection imported and executed in the user workspace: catalogue 200, POST 201, GET 200, PUT 200, DELETE 200, final list 200. Actual PNG evidence: docs/evidence/.
+Latest Dart HTTPS rerun in Codex sandbox aborts with native 0xC0000008; standalone Dart HTTPS reproduces it. Offline model control: 6/6. Earlier HTTP smoke and subsequent Postman evidence remain recorded in network-verification.txt.

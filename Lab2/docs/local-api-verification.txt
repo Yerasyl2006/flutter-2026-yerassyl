@@ -1,0 +1,6 @@
+POST /trips -> 201
+GET /trips/1 -> 200
+PUT /trips/1 -> 200
+DELETE /trips/1 -> 200
+GET /trips -> 200
+Verified: deleted record is absent.

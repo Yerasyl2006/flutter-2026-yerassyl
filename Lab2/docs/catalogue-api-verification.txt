@@ -1,0 +1,2 @@
+GET https://countries.dev/countries -> 200; items=250
+Invalid required fields: 0

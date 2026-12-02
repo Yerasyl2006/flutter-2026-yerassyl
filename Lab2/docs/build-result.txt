@@ -1,0 +1,10 @@
+SaparGo 1.0.1 offline release: BUILD SUCCESSFUL in 1m 1s.
+APK: release/SaparGo-1.0.1-offline-arm64.apk
+Environment: defence, USE_FAKES=true; obfuscation/split-per-abi enabled.
+Symbols: release/SaparGo-1.0.1-symbols.zip
+SHA256: 8BBE992A0FA6148726965AA8927D7D05599ED9D823E726F11322DAEE65B2FEF6
+Signature verified with apksigner. Native ABI arm64-v8a.
+This is an offline release, not a hosted-production or physical-phone verification.
+package: name='kz.erasyl.tripfolio' versionCode='2002' versionName='1.0.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+application-label:'SaparGo'
+native-code: 'arm64-v8a'

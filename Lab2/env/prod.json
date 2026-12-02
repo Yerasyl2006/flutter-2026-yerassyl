@@ -1,0 +1,7 @@
+{
+  "ENV": "production",
+  "USE_FAKES": "false",
+  "API_HOST": "",
+  "API_PATH": "/api/v1",
+  "CATALOGUE_HOST": "countries.dev"
+}

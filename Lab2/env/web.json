@@ -1,0 +1,8 @@
+{
+  "ENV": "development",
+  "USE_FAKES": "false",
+  "API_HOST": "127.0.0.1:3000",
+  "API_PATH": "",
+  "USE_HTTP": "true",
+  "CATALOGUE_HOST": "countries.dev"
+}

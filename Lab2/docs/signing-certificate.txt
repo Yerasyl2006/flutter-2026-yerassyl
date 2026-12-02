@@ -1,0 +1,21 @@
+Owner: CN=Erasyl, OU=Mobile Lab, O=Tripfolio, L=Qyzylorda, C=KZ
+Issuer: CN=Erasyl, OU=Mobile Lab, O=Tripfolio, L=Qyzylorda, C=KZ
+Serial number: 4d24e26fab8531b7
+Valid from: Mon Nov 30 17:20:55 QYZT 2026 until: Fri Apr 17 17:20:55 QYZT 2054
+Certificate fingerprints:
+	 SHA1: 03:7B:B1:99:3F:7C:01:1F:CA:32:92:DF:BA:92:00:AB:60:2C:46:90
+	 SHA256: B9:3A:AE:46:37:31:71:0A:5A:68:DD:99:0A:EE:52:BE:33:D5:26:29:80:9C:6B:97:B6:CA:38:0E:2D:07:92:2C
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: CE B0 35 20 49 71 54 95   A5 2D 25 42 62 00 1F 6E  ..5 IqT..-%Bb..n
+0010: 94 22 41 A1                                        ."A.
+]
+]
+

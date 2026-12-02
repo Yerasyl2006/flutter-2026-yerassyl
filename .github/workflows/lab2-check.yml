@@ -1,0 +1,27 @@
+name: Lab2 Flutter checks
+on:
+  push:
+    paths: ['Lab2/**', '.github/workflows/lab2-check.yml']
+  pull_request:
+    paths: ['Lab2/**', '.github/workflows/lab2-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.29.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test tool
+      - run: flutter analyze
+      - run: sh tool/check_layers.sh
+      - run: pwsh -NoProfile -File tool/check_structure.ps1
+      - run: flutter test --concurrency=8
