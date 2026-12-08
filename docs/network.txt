@@ -1,0 +1,6 @@
+TVMaze: status=200; CORS=*
+POST /screenings: 201, id=1
+GET by id: 200
+PUT: 200; budget=9000
+DELETE: 200
+GET deleted: 404

@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "CampusScreen Final",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3002"
+    },
+    {
+      "key": "screeningId",
+      "value": "__run_create_first__"
+    }
+  ],
+  "item": [
+    {
+      "name": "Search catalogue",
+      "request": {
+        "method": "GET",
+        "url": "https://api.tvmaze.com/search/shows?q=Sherlock"
+      }
+    },
+    {
+      "name": "List screenings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/screenings"
+      }
+    },
+    {
+      "name": "Create screening",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/screenings",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"showId\": 1,\n  \"showTitle\": \"Under the Dome\",\n  \"startsAt\": \"2027-01-10T18:00:00.000\",\n  \"endsAt\": \"2027-01-10T20:00:00.000\",\n  \"venue\": \"Campus Hall\",\n  \"seats\": 6,\n  \"budget\": 6000,\n  \"notes\": \"Club discussion\",\n  \"status\": \"planned\",\n  \"score\": 0\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('screeningId', String(pm.response.json().id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get screening",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/screenings/{{screeningId}}"
+      }
+    },
+    {
+      "name": "Update screening",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/screenings/{{screeningId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"showId\": 1,\n  \"showTitle\": \"Under the Dome\",\n  \"startsAt\": \"2027-01-10T18:00:00.000\",\n  \"endsAt\": \"2027-01-10T20:00:00.000\",\n  \"venue\": \"Campus Hall\",\n  \"seats\": 6,\n  \"budget\": 9000,\n  \"notes\": \"Club discussion\",\n  \"status\": \"planned\",\n  \"score\": 0\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete screening",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/screenings/{{screeningId}}"
+      }
+    }
+  ]
+}

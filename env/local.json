@@ -1,0 +1,8 @@
+{
+  "ENV": "development",
+  "USE_FAKES": "false",
+  "API_HOST": "10.0.2.2:3002",
+  "API_PATH": "",
+  "USE_HTTP": "true",
+  "CATALOGUE_HOST": "api.tvmaze.com"
+}

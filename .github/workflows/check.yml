@@ -1,0 +1,20 @@
+name: CampusScreen checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.29.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test tool
+      - run: flutter analyze
+      - run: sh tool/check_layers.sh
+      - run: pwsh -NoProfile -File tool/check_structure.ps1
+      - run: flutter test --concurrency=8

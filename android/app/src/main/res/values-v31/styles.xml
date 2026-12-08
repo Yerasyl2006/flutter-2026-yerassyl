@@ -1,0 +1,1 @@
+<resources><style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar"><item name="android:windowSplashScreenBackground">@color/club_navy</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/club_icon</item></style></resources>
