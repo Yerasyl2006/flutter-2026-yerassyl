@@ -92,6 +92,8 @@ Application ID: kz.erasyl.campusscreen. Только Android release прове�
 - [x] Подписанный arm64 APK с obfuscation собран и проверен.
 - [x] Символы каждой версии архивированы, подпись проверена.
 - [ ] Release установлен из APK на настоящий телефон и проверен через мобильную сеть; docs/screenshot_about_release.png получен на нём.
-- [ ] v1.0.0 и v1.1.0 опубликованы в GitHub Releases с APK; CHANGELOG соответствует им.
+- [x] v1.0.0 и v1.1.0 опубликованы в GitHub Releases с APK; CHANGELOG соответствует им.
 
 Утверждение PROPOSAL, сроки промежуточной сдачи и настоящая история участия обоих студентов не подменяются работающим приложением.
+
+Релизы: [v1.0.0](https://github.com/Yerasyl2006/flutter-2026-yerassyl/releases/tag/v1.0.0), [v1.1.0](https://github.com/Yerasyl2006/flutter-2026-yerassyl/releases/tag/v1.1.0). GitHub Actions: проверки и публикация завершены успешно.
