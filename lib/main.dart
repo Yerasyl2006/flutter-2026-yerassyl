@@ -5,6 +5,7 @@ import 'core/api/transport.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/api/api_client.dart';
+import 'core/api/api_exception.dart';
 import 'core/env.dart';
 import 'core/routes.dart';
 import 'core/storage/json_cache.dart';
@@ -39,10 +40,12 @@ Future<void> main() async {
   final auth = AuthNotifier(sessions, signedIn: await sessions.hasSession());
   final profileRepository = PreferencesProfileRepository(prefs);
   ClubProfile profile;
+  ApiException? profileError;
   try {
     profile = await profileRepository.load();
-  } on Exception {
+  } on ApiException catch (error) {
     profile = const ClubProfile();
+    profileError = error;
   }
   final client = createTransport();
   final ShowRepository shows =
@@ -75,7 +78,12 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => auth),
         ChangeNotifierProvider(
-          create: (_) => ProfileNotifier(profileRepository, profile: profile),
+          create:
+              (_) => ProfileNotifier(
+                profileRepository,
+                profile: profile,
+                initialError: profileError,
+              ),
         ),
         ChangeNotifierProvider(create: (_) => CatalogueNotifier(shows)..load()),
         ChangeNotifierProvider(

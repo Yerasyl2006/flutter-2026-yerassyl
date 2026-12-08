@@ -1,7 +1,7 @@
 name: campus_screen
 description: A student club plans screenings using a public show catalogue and CRUD meetings.
 publish_to: none
-version: 1.0.0+1
+version: 1.1.0+2
 environment:
   sdk: ^3.7.0
 dependencies:

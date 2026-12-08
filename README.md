@@ -2,6 +2,14 @@
 
 Студенческий киноклуб выбирает сериал и планирует совместный просмотр: время, место, участники и общий бюджет.
 
+Исходники финала размещаются в отдельной ветке `final/campus-screen` учебного репозитория; ветка main с практиками и Lab2 не изменяется.
+
+```powershell
+git clone --branch final/campus-screen https://github.com/Yerasyl2006/flutter-2026-yerassyl.git CampusScreen
+cd CampusScreen
+flutter pub get
+```
+
 ## Запуск
 
 Chrome без сети:
@@ -30,7 +38,7 @@ Chrome с настоящим каталогом TVMaze и локальным CRU
 ![Форма](docs/screenshots/form.png)
 ![Клуб](docs/screenshots/profile.png)
 
-Источник снимков и видео указывается в docs/verification.md; снимки renderer не заменяют доказательства настоящего телефона.
+[Двухминутная запись основного пути](docs/demo-flow.mp4). Снимки и видео получены автоматизированным проходом реального UI через Flutter renderer; они не заменяют доказательства настоящего телефона.
 
 ## Архитектура в пяти строках
 
@@ -46,7 +54,7 @@ Chrome с настоящим каталогом TVMaze и локальным CRU
 powershell -ExecutionPolicy Bypass -File tool/check.ps1
 ```
 
-61 офлайн-тест: модели, HTTP mappings, debounce, кэш, гонки запросов, CRUD, join, сохранение, auth gate и widget-тесты трёх функций. Подтверждённый прогон: runner 7 s, полная команда 11.1 s. analyze: No issues found. Сырые результаты: docs/tests.txt, docs/test-duration.txt, docs/analysis.txt.
+64 офлайн-теста: модели, HTTP mappings, debounce, кэш, гонки запросов, CRUD, join, сохранение, auth gate и widget-тесты трёх функций. Подтверждённый прогон: runner 9 s, полная команда 14.94 s. analyze: No issues found. Сырые результаты: docs/tests.txt, docs/test-duration.txt, docs/analysis.txt.
 
 Реальные запросы проверяются отдельно: docs/network.txt. Обычный test/ не использует сеть.
 
@@ -71,7 +79,7 @@ Application ID: kz.erasyl.campusscreen. Только Android release прове�
 
 ## Четырнадцать проверок перед выпуском
 
-- [ ] Исходники, lock-файл и проверка слоёв committed; секретов в истории нет.
+- [x] Исходники, lock-файл и проверка слоёв committed; секретов в истории нет.
 - [x] Публичный каталог и CRUD проверены настоящими запросами.
 - [x] flutter analyze: 0 issues.
 - [x] Форматирование и структура проверены.
@@ -81,8 +89,8 @@ Application ID: kz.erasyl.campusscreen. Только Android release прове�
 - [ ] Токен, настройки и фото проверены kill/reopen на телефоне.
 - [ ] Отказ камеры, постоянный отказ, переход в настройки и отмена проверены на телефоне.
 - [ ] Имя, icon, splash, About и разрешения проверены на устройстве.
-- [ ] Подписанный arm64 APK с obfuscation собран и проверен.
-- [ ] Символы каждой версии архивированы, подпись проверена.
+- [x] Подписанный arm64 APK с obfuscation собран и проверен.
+- [x] Символы каждой версии архивированы, подпись проверена.
 - [ ] Release установлен из APK на настоящий телефон и проверен через мобильную сеть; docs/screenshot_about_release.png получен на нём.
 - [ ] v1.0.0 и v1.1.0 опубликованы в GitHub Releases с APK; CHANGELOG соответствует им.
 

@@ -27,6 +27,7 @@ pumpCampus(
   FakeShowRepository? shows,
   FakeScreeningRepository? meetings,
   Widget? screen,
+  GlobalKey? captureKey,
 }) async {
   final auth = AuthNotifier(
     FakeSessionRepository(TestStore()),
@@ -49,15 +50,18 @@ pumpCampus(
         ChangeNotifierProvider.value(value: screenings),
         ChangeNotifierProvider.value(value: profile),
       ],
-      child:
-          screen == null
-              ? const CampusScreenApp()
-              : MaterialApp(
-                locale: const Locale('ru'),
-                supportedLocales: const [Locale('ru')],
-                localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                home: screen,
-              ),
+      child: RepaintBoundary(
+        key: captureKey,
+        child:
+            screen == null
+                ? const CampusScreenApp()
+                : MaterialApp(
+                  locale: const Locale('ru'),
+                  supportedLocales: const [Locale('ru')],
+                  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+                  home: screen,
+                ),
+      ),
     ),
   );
   await tester.pumpAndSettle();

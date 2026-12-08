@@ -35,4 +35,16 @@ void main() {
     expect(state.profile.name, 'Мой киноклуб');
     state.dispose();
   });
+  test('Startup settings error is visible and Retry recovers', () async {
+    final state = ProfileNotifier(
+      FakeProfileRepository(),
+      initialError: const BadResponseException('ClubProfile.dark'),
+    );
+    expect(state.state, LoadState.error);
+    expect(state.error, isA<BadResponseException>());
+    await state.load();
+    expect(state.state, LoadState.data);
+    expect(state.error, isNull);
+    state.dispose();
+  });
 }

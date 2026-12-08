@@ -240,6 +240,8 @@ class _ScreeningFormScreenState extends State<ScreeningFormScreen> {
     ),
     const SizedBox(height: 16),
     DropdownButtonFormField<String>(
+      isExpanded: true,
+      itemHeight: null,
       value: _status,
       decoration: const InputDecoration(labelText: 'Статус'),
       items: const [

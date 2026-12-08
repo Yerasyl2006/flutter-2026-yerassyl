@@ -1,0 +1,4 @@
+6afc9593b418a716c888164b0470798e8abfcde0c627390e04237c69ad32ecfa  release/CampusScreen-1.0.0-offline-arm64.apk
+e616c5b0bf592ad81c413e9e9ea66df9a343d71e1f66471e1137db87306ef3da  release/CampusScreen-1.0.0-symbols.zip
+21ce82d0a71c7bd55f77b6004ea04711c21fa3dac09b1b1e15f7a3d4f12062e4  release/CampusScreen-1.1.0-offline-arm64.apk
+7a347005966acdeaf77cfc812a46c3a795063008c0312b718e85828d1eaeea88  release/CampusScreen-1.1.0-symbols.zip

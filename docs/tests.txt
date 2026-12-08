@@ -30,12 +30,12 @@
 00:02 +28: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
 00:02 +29: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
 00:02 +30: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
-00:03 +31: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
-00:03 +32: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
-00:03 +33: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
-00:03 +34: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
-00:03 +35: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
-00:03 +36: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:03 +31: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:03 +32: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:03 +33: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:04 +34: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:04 +35: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:04 +36: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
 00:04 +37: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
 00:04 +38: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
 00:04 +39: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
@@ -48,16 +48,19 @@
 00:04 +46: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
 00:04 +47: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
 00:04 +48: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
-00:05 +49: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
-00:05 +50: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
-00:05 +51: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Screenings 503 offers working Retry
-00:06 +52: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Screenings 503 offers working Retry
-00:06 +53: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Screenings 503 offers working Retry
-00:06 +54: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Screenings 503 offers working Retry
-00:06 +55: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Screenings 503 offers working Retry
-00:06 +56: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Screenings 503 offers working Retry
-00:06 +57: C:/dev/FinalProject/test/features/screenings/screens/screening_form_screen_test.dart: Venue, seats and budget validate beside fields
-00:07 +58: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Empty action opens the catalogue
-00:07 +59: C:/dev/FinalProject/test/features/screenings/screens/screening_form_screen_test.dart: End before start is rejected
-00:07 +60: C:/dev/FinalProject/test/features/screenings/screens/screening_form_screen_test.dart: Venue survives keyboard dismissal
-00:07 +61: All tests passed!
+00:04 +49: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:06 +50: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:06 +51: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:06 +52: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:06 +53: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:06 +54: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:06 +55: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:06 +56: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:07 +57: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Screenings 503 offers working Retry
+00:08 +58: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:08 +59: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:08 +60: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:09 +61: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:09 +62: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:09 +63: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:09 +64: All tests passed!

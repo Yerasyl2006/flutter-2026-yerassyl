@@ -1,0 +1,50 @@
+name: Publish CampusScreen releases
+on:
+  push:
+    branches: [final/campus-screen]
+    paths:
+      - 'release/*.apk'
+      - 'release/*symbols.zip'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: campus-screen-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify the prepared artifact checksums
+        run: sha256sum --check release/SHA256SUMS.txt
+      - name: Publish the two verified versions without replacing existing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FINAL_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for version in 1.0.0 1.1.0; do
+            tag="v$version"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              title="$(gh release view "$tag" --json name --jq .name)"
+              case "$title" in
+                "CampusScreen "*) echo "$tag already published; leaving it unchanged"; continue ;;
+                *) echo "Refusing to replace another project's release: $tag" >&2; exit 1 ;;
+              esac
+            fi
+            target="$FINAL_SHA"
+            if [ "$version" = "1.0.0" ]; then target="1e94ce118f0af99fae278d799bf1f215c6d2f0f2"; fi
+            gh release create "$tag" \
+              "release/CampusScreen-$version-offline-arm64.apk" \
+              "release/CampusScreen-$version-symbols.zip" \
+              --target "$target" --title "CampusScreen $version" \
+              --notes-file "docs/releases/$version.md"
+          done

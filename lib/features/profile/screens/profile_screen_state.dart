@@ -176,6 +176,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       const SizedBox(height: 12),
       DropdownButtonFormField<String>(
+        isExpanded: true,
+        itemHeight: null,
         value: value.filter,
         decoration: const InputDecoration(
           labelText: 'Показывать встречи по умолчанию',

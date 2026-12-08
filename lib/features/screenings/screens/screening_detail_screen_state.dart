@@ -8,7 +8,13 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
     _future = widget.load(widget.id);
   }
 
-  void _reload() => setState(() => _future = widget.load(widget.id));
+  void _reload() {
+    final next = widget.load(widget.id);
+    setState(() {
+      _future = next;
+    });
+  }
+
   Future<void> _edit(ScreeningProgram data) async {
     final result = await Navigator.pushNamed(
       context,

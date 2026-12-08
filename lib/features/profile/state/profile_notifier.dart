@@ -9,10 +9,15 @@ import '../models/club_profile.dart';
 import '../data/profile_repository.dart';
 
 class ProfileNotifier extends ChangeNotifier {
-  ProfileNotifier(this.repository, {this.profile = const ClubProfile()});
+  ProfileNotifier(
+    this.repository, {
+    this.profile = const ClubProfile(),
+    ApiException? initialError,
+  }) : error = initialError,
+       state = initialError == null ? LoadState.data : LoadState.error;
   final ProfileRepository repository;
   ClubProfile profile;
-  LoadState state = LoadState.data;
+  LoadState state;
   ApiException? error;
   bool busy = false, _closed = false;
   Future<void> load() async {

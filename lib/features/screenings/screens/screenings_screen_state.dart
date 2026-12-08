@@ -70,6 +70,8 @@ class _ScreeningsScreenState extends State<ScreeningsScreen> {
   Widget _filter(ScreeningsNotifier state) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
     child: DropdownButtonFormField<String>(
+      isExpanded: true,
+      itemHeight: null,
       value: state.filter,
       decoration: const InputDecoration(labelText: 'Статус'),
       items: const [
@@ -85,34 +87,39 @@ class _ScreeningsScreenState extends State<ScreeningsScreen> {
   );
   Widget _list(ScreeningsNotifier state) => LayoutBuilder(
     builder: (context, size) {
-      final scale = MediaQuery.textScalerOf(context).scale(1);
+      final wide = size.maxWidth >= 600;
+      final items = state.items;
       return RefreshIndicator(
         onRefresh:
             () =>
                 state.busy
                     ? Future.value()
                     : context.read<ScreeningsNotifier>().load(),
-        child:
-            size.maxWidth >= 600
-                ? GridView.builder(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 100),
-                  gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 460,
-                    mainAxisExtent: 180 + 150 * scale,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
+        child: ListView.separated(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 100),
+          itemCount: wide ? (items.length + 1) ~/ 2 : items.length,
+          separatorBuilder: (_, i) => const SizedBox(height: 12),
+          itemBuilder: (_, i) {
+            if (!wide) return _card(items[i], state);
+            final index = i * 2;
+            return IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _card(items[index], state)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child:
+                        index + 1 < items.length
+                            ? _card(items[index + 1], state)
+                            : const SizedBox.shrink(),
                   ),
-                  itemCount: state.items.length,
-                  itemBuilder: (_, i) => _card(state.items[i], state),
-                )
-                : ListView.separated(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 100),
-                  itemCount: state.items.length,
-                  separatorBuilder: (_, i) => const SizedBox(height: 12),
-                  itemBuilder: (_, i) => _card(state.items[i], state),
-                ),
+                ],
+              ),
+            );
+          },
+        ),
       );
     },
   );
