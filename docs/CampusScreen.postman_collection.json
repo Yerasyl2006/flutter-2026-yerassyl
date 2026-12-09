@@ -11,14 +11,25 @@
     {
       "key": "screeningId",
       "value": "__run_create_first__"
+    },
+    {
+      "key": "omdbApiKey",
+      "value": ""
     }
   ],
   "item": [
     {
-      "name": "Search catalogue",
+      "name": "OMDb search",
       "request": {
         "method": "GET",
-        "url": "https://api.tvmaze.com/search/shows?q=Sherlock"
+        "url": "https://www.omdbapi.com/?s=Batman&page=1&apikey={{omdbApiKey}}"
+      }
+    },
+    {
+      "name": "OMDb movie detail",
+      "request": {
+        "method": "GET",
+        "url": "https://www.omdbapi.com/?i=tt3896198&plot=full&apikey={{omdbApiKey}}"
       }
     },
     {
@@ -41,7 +52,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"showId\": 1,\n  \"showTitle\": \"Under the Dome\",\n  \"startsAt\": \"2027-01-10T18:00:00.000\",\n  \"endsAt\": \"2027-01-10T20:00:00.000\",\n  \"venue\": \"Campus Hall\",\n  \"seats\": 6,\n  \"budget\": 6000,\n  \"notes\": \"Club discussion\",\n  \"status\": \"planned\",\n  \"score\": 0\n}"
+          "raw": "{\n  \"showId\": 3896198,\n  \"showTitle\": \"Guardians of the Galaxy Vol. 2\",\n  \"startsAt\": \"2027-01-10T18:00:00.000\",\n  \"endsAt\": \"2027-01-10T20:00:00.000\",\n  \"venue\": \"Campus Hall\",\n  \"seats\": 6,\n  \"budget\": 6000,\n  \"notes\": \"Club discussion\",\n  \"status\": \"planned\",\n  \"score\": 0\n}"
         }
       },
       "event": [
@@ -77,7 +88,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"showId\": 1,\n  \"showTitle\": \"Under the Dome\",\n  \"startsAt\": \"2027-01-10T18:00:00.000\",\n  \"endsAt\": \"2027-01-10T20:00:00.000\",\n  \"venue\": \"Campus Hall\",\n  \"seats\": 6,\n  \"budget\": 9000,\n  \"notes\": \"Club discussion\",\n  \"status\": \"planned\",\n  \"score\": 0\n}"
+          "raw": "{\n  \"showId\": 3896198,\n  \"showTitle\": \"Guardians of the Galaxy Vol. 2\",\n  \"startsAt\": \"2027-01-10T18:00:00.000\",\n  \"endsAt\": \"2027-01-10T20:00:00.000\",\n  \"venue\": \"Campus Hall\",\n  \"seats\": 6,\n  \"budget\": 9000,\n  \"notes\": \"Club discussion\",\n  \"status\": \"planned\",\n  \"score\": 0\n}"
         }
       }
     },

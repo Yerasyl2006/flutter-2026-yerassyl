@@ -1,0 +1,84 @@
+00:00 +0: loading C:/dev/FinalProject/test/core/api/api_client_test.dart
+00:00 +0: C:/dev/FinalProject/test/core/api/api_client_test.dart: HTTPS, JSON and auth header
+00:00 +1: C:/dev/FinalProject/test/core/api/api_client_test.dart: Public request omits token
+00:00 +2: C:/dev/FinalProject/test/core/api/api_client_test.dart: 401 expires the session
+00:00 +3: C:/dev/FinalProject/test/core/api/api_client_test.dart: 404 mapping
+00:00 +4: C:/dev/FinalProject/test/core/api/api_client_test.dart: 503 mapping preserves status
+00:00 +5: C:/dev/FinalProject/test/core/api/api_client_test.dart: Socket mapping
+00:00 +6: C:/dev/FinalProject/test/core/api/api_client_test.dart: Timeout mapping
+00:00 +7: C:/dev/FinalProject/test/core/api/api_client_test.dart: Bad JSON mapping
+00:00 +8: C:/dev/FinalProject/test/core/api/api_client_test.dart: 204 deletion does not decode empty body
+00:00 +9: C:/dev/FinalProject/test/features/catalogue/data/http_show_repository_test.dart: Server search uses q and parses wrapper
+00:00 +10: C:/dev/FinalProject/test/features/catalogue/data/http_show_repository_test.dart: Only matching query uses last good cache offline
+00:00 +11: C:/dev/FinalProject/test/features/catalogue/data/http_show_repository_test.dart: 404 search is empty
+00:00 +12: C:/dev/FinalProject/test/features/catalogue/data/http_show_repository_test.dart: Bad field is wrapped with exact path
+00:01 +13: C:/dev/FinalProject/test/features/catalogue/data/omdb_show_repository_test.dart: OMDb search uses HTTPS s/page and key without bearer; no detail fan-out
+00:01 +14: C:/dev/FinalProject/test/features/catalogue/data/omdb_show_repository_test.dart: Detail loads full plot and preserves eight digit IMDb identifiers
+00:01 +15: C:/dev/FinalProject/test/features/catalogue/data/omdb_show_repository_test.dart: Empty search uses a documented initial query
+00:01 +16: C:/dev/FinalProject/test/features/catalogue/data/omdb_show_repository_test.dart: Response False not found becomes empty search and gone detail
+00:01 +17: C:/dev/FinalProject/test/features/catalogue/data/omdb_show_repository_test.dart: OMDb invalid key is a configuration error, not app logout
+00:01 +18: C:/dev/FinalProject/test/features/catalogue/data/omdb_show_repository_test.dart: Provider quota error is visible instead of an empty list
+00:01 +19: C:/dev/FinalProject/test/features/catalogue/data/omdb_show_repository_test.dart: Offline cache is namespaced by provider and exact query
+00:01 +20: C:/dev/FinalProject/test/features/catalogue/data/omdb_show_repository_test.dart: Malformed movie identifies the OMDb field
+00:02 +21: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: OMDb detail maps nested rating, numeric strings, and round trips
+00:02 +22: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: OMDb N/A and search summaries keep optional fields nullable
+00:02 +23: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: OMDb invalid IMDb id identifies its field
+00:02 +24: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: OMDb invalid nested rating identifies its field
+00:02 +25: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Show JSON round trip
+00:02 +26: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Bad name identifies field
+00:02 +27: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Nullable image and runtime
+00:02 +28: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Nested bad rating identifies field
+00:02 +29: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Invalid date identifies field
+00:02 +30: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Summary strips markup
+00:02 +31: C:/dev/FinalProject/test/features/catalogue/models/show_rating_test.dart: Rating round trips null
+00:02 +32: C:/dev/FinalProject/test/features/catalogue/models/show_rating_test.dart: Rating accepts integers
+00:02 +33: C:/dev/FinalProject/test/features/catalogue/models/show_rating_test.dart: Rating rejects strings
+00:15 +34: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:16 +35: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:16 +36: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:17 +37: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:17 +38: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:17 +39: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:17 +40: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:17 +41: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:17 +42: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:17 +43: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:17 +44: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:17 +45: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue switches to grid at 600 pixels
+00:18 +46: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue supports largest text
+00:19 +47: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:19 +48: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:19 +49: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:19 +50: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:20 +51: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:20 +52: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:20 +53: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:20 +54: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:22 +55: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:22 +56: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:22 +57: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:22 +58: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:22 +59: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:22 +60: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:22 +61: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:22 +62: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:22 +63: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:22 +64: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:23 +65: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:24 +66: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:26 +67: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:26 +68: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:26 +69: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:26 +70: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:26 +71: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:26 +72: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:26 +73: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:26 +74: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:27 +75: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:28 +76: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:28 +77: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:29 +78: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:29 +79: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:30 +80: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:30 +81: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Meetings use two natural height columns with the largest text
+00:31 +82: All tests passed!

@@ -74,6 +74,8 @@ class CatalogueNotifier extends ChangeNotifier {
     if (!_closed) notifyListeners();
   }
 
+  Future<ShowItem> details(int id) => repository.getById(id);
+
   @override
   void dispose() {
     _closed = true;

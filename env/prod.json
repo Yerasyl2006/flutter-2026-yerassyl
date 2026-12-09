@@ -4,5 +4,6 @@
   "API_HOST": "",
   "API_PATH": "/api/v1",
   "USE_HTTP": "false",
-  "CATALOGUE_HOST": "api.tvmaze.com"
+  "CATALOGUE_HOST": "www.omdbapi.com",
+  "OMDB_API_KEY": ""
 }

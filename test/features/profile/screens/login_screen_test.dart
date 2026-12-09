@@ -27,7 +27,7 @@ void main() {
     final context = tester.element(find.text('Что посмотрим?'));
     unawaited(Navigator.pushNamed(context, Routes.show, arguments: sampleShow));
     await tester.pumpAndSettle();
-    expect(find.text('О сериале'), findsOneWidget);
+    expect(find.text('О фильме'), findsOneWidget);
     final api = ApiClient(
       MockClient((_) async => http.Response('{}', 401)),
       host: 'crud.example',
@@ -40,7 +40,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(LoginScreen), findsOneWidget);
-    expect(find.text('О сериале'), findsNothing);
+    expect(find.text('О фильме'), findsNothing);
   });
   testWidgets('Invalid credentials show field errors', (tester) async {
     await pumpCampus(tester, signedIn: false);

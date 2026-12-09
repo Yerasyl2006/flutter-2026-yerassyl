@@ -25,7 +25,7 @@ class ShowDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('О сериале')),
+    appBar: AppBar(title: const Text('О фильме')),
     body: Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 800),
@@ -53,12 +53,12 @@ class ShowDetailScreen extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.star_outline),
       title: Text(show.ratingLabel),
-      subtitle: const Text('Оценка TVMaze'),
+      subtitle: const Text('Рейтинг источника'),
     ),
     Text(
       show.runtime == null
           ? 'Длительность не указана'
-          : 'Серия: ${show.runtime} мин.',
+          : 'Длительность: ${show.runtime} мин.',
     ),
     if (show.premiered != null) Text('Премьера: ${show.premiered?.year}'),
     const SizedBox(height: 18),
@@ -77,7 +77,7 @@ class ShowDetailScreen extends StatelessWidget {
     const SizedBox(height: 10),
     OutlinedButton(
       onPressed: () => _open(context),
-      child: const Text('Страница на TVMaze'),
+      child: const Text('Открыть источник'),
     ),
   ];
 }

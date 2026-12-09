@@ -18,6 +18,20 @@ class ScreeningsNotifier extends ChangeNotifier {
   String filter;
   Future<void>? _pending;
   int get count => _all.length;
+  int get plannedCount => _all.where((e) => e.status == 'planned').length;
+  int get completedCount => _all.where((e) => e.status == 'completed').length;
+  double get plannedBudget => _all
+      .where((e) => e.status == 'planned')
+      .fold(0.0, (total, e) => total + e.budget);
+  Screening? nextUpcoming(DateTime now) {
+    final upcoming =
+        _all
+            .where((e) => e.status == 'planned' && !e.startsAt.isBefore(now))
+            .toList()
+          ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+    return upcoming.isEmpty ? null : upcoming.first;
+  }
+
   List<Screening> get items {
     final result =
         _all.where((e) => filter == 'all' || e.status == filter).toList()

@@ -69,6 +69,15 @@ void main() {
       await record.hold(2);
       await tester.tap(find.text('Встречи'));
       await record.hold(5);
+      await record.snapshot('meetings');
+      await tester.scrollUntilVisible(
+        find.text('Under the Dome'),
+        250,
+        scrollable: find.descendant(
+          of: find.byKey(const Key('screenings-scroll')),
+          matching: find.byType(Scrollable),
+        ),
+      );
       await tester.tap(find.text('Under the Dome'));
       await record.hold(7);
       await record.snapshot('program');

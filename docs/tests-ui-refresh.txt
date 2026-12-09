@@ -1,0 +1,70 @@
+00:00 +0: loading C:/dev/FinalProject/test/core/api/api_client_test.dart
+00:00 +0: C:/dev/FinalProject/test/core/api/api_client_test.dart: HTTPS, JSON and auth header
+00:00 +1: C:/dev/FinalProject/test/core/api/api_client_test.dart: Public request omits token
+00:00 +2: C:/dev/FinalProject/test/core/api/api_client_test.dart: 401 expires the session
+00:00 +3: C:/dev/FinalProject/test/core/api/api_client_test.dart: 404 mapping
+00:00 +4: C:/dev/FinalProject/test/core/api/api_client_test.dart: 503 mapping preserves status
+00:00 +5: C:/dev/FinalProject/test/core/api/api_client_test.dart: Socket mapping
+00:00 +6: C:/dev/FinalProject/test/core/api/api_client_test.dart: Timeout mapping
+00:00 +7: C:/dev/FinalProject/test/core/api/api_client_test.dart: Bad JSON mapping
+00:00 +8: C:/dev/FinalProject/test/core/api/api_client_test.dart: 204 deletion does not decode empty body
+00:00 +9: C:/dev/FinalProject/test/features/catalogue/data/http_show_repository_test.dart: Server search uses q and parses wrapper
+00:00 +10: C:/dev/FinalProject/test/features/catalogue/data/http_show_repository_test.dart: Only matching query uses last good cache offline
+00:00 +11: C:/dev/FinalProject/test/features/catalogue/data/http_show_repository_test.dart: 404 search is empty
+00:00 +12: C:/dev/FinalProject/test/features/catalogue/data/http_show_repository_test.dart: Bad field is wrapped with exact path
+00:00 +13: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Show JSON round trip
+00:00 +14: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Bad name identifies field
+00:00 +15: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Nullable image and runtime
+00:00 +16: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Nested bad rating identifies field
+00:00 +17: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Invalid date identifies field
+00:00 +18: C:/dev/FinalProject/test/features/catalogue/models/show_item_test.dart: Summary strips markup
+00:01 +19: C:/dev/FinalProject/test/features/catalogue/models/show_rating_test.dart: Rating round trips null
+00:01 +20: C:/dev/FinalProject/test/features/catalogue/models/show_rating_test.dart: Rating accepts integers
+00:01 +21: C:/dev/FinalProject/test/features/catalogue/models/show_rating_test.dart: Rating rejects strings
+00:01 +22: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:02 +23: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:02 +24: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:03 +25: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:03 +26: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:03 +27: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:03 +28: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:03 +29: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:03 +30: C:/dev/FinalProject/test/features/catalogue/screens/catalogue_screen_test.dart: Catalogue 503 shows status and Retry restores data
+00:04 +31: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:04 +32: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:04 +33: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:04 +34: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:04 +35: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:05 +36: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:05 +37: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:05 +38: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:05 +39: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:05 +40: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:05 +41: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:05 +42: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:06 +43: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:06 +44: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:06 +45: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:06 +46: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:06 +47: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:06 +48: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:06 +49: C:/dev/FinalProject/test/features/profile/screens/login_screen_test.dart: Auth gate resets all routes after API 401
+00:06 +50: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:07 +51: C:/dev/FinalProject/test/features/profile/screens/profile_screen_test.dart: Profile saves club name and dark theme
+00:07 +52: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:09 +53: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:09 +54: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:09 +55: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:09 +56: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:09 +57: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:09 +58: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:09 +59: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:09 +60: C:/dev/FinalProject/test/features/screenings/screens/screenings_screen_test.dart: Overview shows totals and opens the nearest program
+00:09 +61: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:10 +62: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:10 +63: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:10 +64: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:10 +65: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:10 +66: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:10 +67: C:/dev/FinalProject/test/features/screenings/screens/screening_detail_screen_test.dart: Editing a meeting reloads its program without async setState
+00:11 +68: All tests passed!

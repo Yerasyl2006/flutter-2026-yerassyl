@@ -47,7 +47,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
       onSubmitted: (value) => context.read<CatalogueNotifier>().load(value),
       textInputAction: TextInputAction.search,
       decoration: InputDecoration(
-        hintText: 'Найти сериал',
+        hintText: 'Найти фильм или сериал',
         prefixIcon: const Icon(Icons.search),
         suffixIcon:
             state.busy
@@ -83,27 +83,42 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
       final scale = MediaQuery.textScalerOf(context).scale(1);
       return RefreshIndicator(
         onRefresh: () => context.read<CatalogueNotifier>().load(),
-        child:
-            size.maxWidth >= 600
-                ? GridView.builder(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(20),
-                  gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 420,
-                    mainAxisExtent: 210 + 100 * scale,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
-                  ),
-                  itemCount: shows.length,
-                  itemBuilder: (_, i) => _tile(shows[i], true),
-                )
-                : ListView.separated(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
-                  itemCount: shows.length,
-                  separatorBuilder: (_, i) => const SizedBox(height: 12),
-                  itemBuilder: (_, i) => _tile(shows[i], false),
+        child: Column(
+          children: [
+            if (scale < 1.5 && size.maxHeight > 500)
+              const Padding(
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 20),
+                child: ClubHero(
+                  label: 'CAMPUSSCREEN / КИНОКЛУБ',
+                  title: 'Хорошая история.\nСвоя компания.',
+                  subtitle: 'Выбери фильм и запланируй вечер вместе.',
                 ),
+              ),
+            Expanded(
+              child:
+                  size.maxWidth >= 600
+                      ? GridView.builder(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.all(20),
+                        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 420,
+                          mainAxisExtent: 210 + 100 * scale,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                        ),
+                        itemCount: shows.length,
+                        itemBuilder: (_, i) => _tile(shows[i], true),
+                      )
+                      : ListView.separated(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+                        itemCount: shows.length,
+                        separatorBuilder: (_, i) => const SizedBox(height: 12),
+                        itemBuilder: (_, i) => _tile(shows[i], false),
+                      ),
+            ),
+          ],
+        ),
       );
     },
   );
@@ -118,7 +133,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
                 ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ShowPoster(show, width: double.infinity, height: 120),
+                    ShowPoster(show, width: double.infinity, height: 140),
                     const SizedBox(height: 12),
                     Text(
                       show.name,
@@ -148,9 +163,35 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           const SizedBox(height: 6),
-                          Text(show.genres.take(2).join(' · ')),
+                          Text(
+                            show.genres.isEmpty
+                                ? 'Фильм / сериал'
+                                : show.genres.take(2).join(' · '),
+                          ),
                           const SizedBox(height: 6),
-                          Text('Оценка: ${show.ratingLabel}'),
+                          const SizedBox(height: 4),
+                          Wrap(
+                            spacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              const Icon(
+                                Icons.star_rounded,
+                                color: Color(0xffC38A21),
+                                size: 19,
+                              ),
+                              Text(
+                                show.ratingLabel,
+                                style: Theme.of(context).textTheme.labelLarge,
+                              ),
+                              Text(
+                                '· Подробнее',
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),

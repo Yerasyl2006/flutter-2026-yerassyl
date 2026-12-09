@@ -1,0 +1,9 @@
+{
+  "ENV": "development",
+  "USE_FAKES": "false",
+  "API_HOST": "127.0.0.1:3002",
+  "API_PATH": "",
+  "USE_HTTP": "true",
+  "CATALOGUE_HOST": "www.omdbapi.com",
+  "OMDB_API_KEY": ""
+}

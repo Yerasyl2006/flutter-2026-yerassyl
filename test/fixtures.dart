@@ -20,3 +20,17 @@ Screening meeting({
   status: status,
   notes: 'Club discussion',
 );
+
+const omdbMovie = <String, dynamic>{
+  'Title': 'Guardians of the Galaxy Vol. 2',
+  'imdbID': 'tt3896198',
+  'Year': '2017',
+  'Genre': 'Action, Adventure',
+  'Runtime': '136 min',
+  'Plot': 'The team travels across the galaxy.',
+  'Poster': 'N/A',
+  'Ratings': [
+    {'Source': 'Internet Movie Database', 'Value': '7.6/10'},
+  ],
+  'Response': 'True',
+};

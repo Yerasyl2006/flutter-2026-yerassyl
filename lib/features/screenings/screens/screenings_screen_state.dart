@@ -36,7 +36,7 @@ class _ScreeningsScreenState extends State<ScreeningsScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: state.busy ? null : widget.chooseShow,
         icon: const Icon(Icons.add),
-        label: const Text('Выбрать сериал'),
+        label: const Text('Выбрать фильм'),
       ),
       body: Column(
         children: [
@@ -58,7 +58,7 @@ class _ScreeningsScreenState extends State<ScreeningsScreen> {
                   emptyFiltered
                       ? 'В этом статусе встреч нет'
                       : 'Запланируйте первый просмотр вместе с клубом',
-              action: emptyFiltered ? 'Показать все' : 'Выбрать сериал',
+              action: emptyFiltered ? 'Показать все' : 'Выбрать фильм',
               child: _list(state),
             ),
           ),
@@ -67,22 +67,31 @@ class _ScreeningsScreenState extends State<ScreeningsScreen> {
     );
   }
 
-  Widget _filter(ScreeningsNotifier state) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-    child: DropdownButtonFormField<String>(
-      isExpanded: true,
-      itemHeight: null,
-      value: state.filter,
-      decoration: const InputDecoration(labelText: 'Статус'),
-      items: const [
-        DropdownMenuItem(value: 'all', child: Text('Все встречи')),
-        DropdownMenuItem(value: 'planned', child: Text('Запланированные')),
-        DropdownMenuItem(value: 'completed', child: Text('Завершённые')),
-        DropdownMenuItem(value: 'cancelled', child: Text('Отменённые')),
+  Widget _filter(ScreeningsNotifier state) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+    child: Row(
+      children: [
+        for (final entry
+            in const {
+              'all': 'Все встречи',
+              'planned': 'В планах',
+              'completed': 'Завершены',
+              'cancelled': 'Отменены',
+            }.entries)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ChoiceChip(
+              label: Text(entry.value),
+              selected: state.filter == entry.key,
+              showCheckmark: false,
+              side: BorderSide.none,
+              onSelected:
+                  (_) =>
+                      context.read<ScreeningsNotifier>().setFilter(entry.key),
+            ),
+          ),
       ],
-      onChanged: (value) {
-        if (value != null) context.read<ScreeningsNotifier>().setFilter(value);
-      },
     ),
   );
   Widget _list(ScreeningsNotifier state) => LayoutBuilder(
@@ -96,11 +105,14 @@ class _ScreeningsScreenState extends State<ScreeningsScreen> {
                     ? Future.value()
                     : context.read<ScreeningsNotifier>().load(),
         child: ListView.separated(
+          key: const Key('screenings-scroll'),
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 100),
-          itemCount: wide ? (items.length + 1) ~/ 2 : items.length,
+          itemCount: 1 + (wide ? (items.length + 1) ~/ 2 : items.length),
           separatorBuilder: (_, i) => const SizedBox(height: 12),
-          itemBuilder: (_, i) {
+          itemBuilder: (_, position) {
+            if (position == 0) return ScreeningsOverview(state: state);
+            final i = position - 1;
             if (!wide) return _card(items[i], state);
             final index = i * 2;
             return IntrinsicHeight(
@@ -124,6 +136,7 @@ class _ScreeningsScreenState extends State<ScreeningsScreen> {
     },
   );
   Widget _card(Screening item, ScreeningsNotifier state) => Card(
+    key: Key('meeting-${item.id}'),
     child: InkWell(
       borderRadius: BorderRadius.circular(20),
       onTap:
@@ -147,9 +160,14 @@ class _ScreeningsScreenState extends State<ScreeningsScreen> {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 10),
-            Text(dateLabel(item.startsAt)),
-            Text(item.venue),
-            Text('${item.seats} чел. · ${item.budget.toStringAsFixed(0)} ₸'),
+            _detail(Icons.schedule_outlined, dateLabel(item.startsAt)),
+            const SizedBox(height: 8),
+            _detail(Icons.place_outlined, item.venue),
+            const SizedBox(height: 8),
+            _detail(
+              Icons.people_outline,
+              '${item.seats} чел. · ${item.costPerPerson.toStringAsFixed(0)} ₸ / чел.',
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -173,5 +191,27 @@ class _ScreeningsScreenState extends State<ScreeningsScreen> {
         ),
       ),
     ),
+  );
+  Widget _detail(IconData icon, String text) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: Icon(
+          icon,
+          size: 18,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Text(
+          text,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+    ],
   );
 }

@@ -5,12 +5,12 @@ class _AboutScreenState extends State<AboutScreen> {
   Future<void> _attribution() async {
     try {
       final ok = await launchUrl(
-        Uri.https('www.tvmaze.com', '/api'),
+        Uri.https('www.omdbapi.com', '/'),
         mode: LaunchMode.externalApplication,
       );
-      if (!ok && mounted) showFailure(context, 'Не удалось открыть TVMaze.');
+      if (!ok && mounted) showFailure(context, 'Не удалось открыть OMDb.');
     } on Exception {
-      if (mounted) showFailure(context, 'Не удалось открыть TVMaze.');
+      if (mounted) showFailure(context, 'Не удалось открыть OMDb.');
     }
   }
 
@@ -33,7 +33,7 @@ class _AboutScreenState extends State<AboutScreen> {
     Text('CampusScreen', style: Theme.of(context).textTheme.headlineLarge),
     const SizedBox(height: 12),
     const Text(
-      'Студенческий киноклуб выбирает сериалы и планирует совместные просмотры: время, место, участники и общий бюджет.',
+      'Студенческий киноклуб выбирает фильмы и сериалы и планирует совместные просмотры: время, место, участники и общий бюджет.',
     ),
     const SizedBox(height: 24),
     FutureBuilder<PackageInfo>(
@@ -78,7 +78,7 @@ class _AboutScreenState extends State<AboutScreen> {
     ),
     TextButton(
       onPressed: _attribution,
-      child: const Text('Данные сериалов: TVMaze · CC BY-SA'),
+      child: const Text('Данные фильмов: OMDb · CC BY-NC 4.0'),
     ),
     OutlinedButton(
       onPressed:

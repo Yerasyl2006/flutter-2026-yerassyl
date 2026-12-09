@@ -19,7 +19,7 @@ try {
    if(-not $ready){throw 'Local server did not start; see build/logs'}
   }
  }
- $config=if($Fakes){'env/demo.json'}else{'env/web.json'}
+ $config=if($Fakes){'env/demo.json'}elseif(Test-Path env/omdb.local.json){'env/omdb.local.json'}else{'env/web.json'}
  $port=if($Fakes){7371}else{7372}
  flutter run -d chrome --web-port=$port --dart-define-from-file=$config
 } finally {if($null -ne $owned -and -not $owned.HasExited){Stop-Process -Id $owned.Id -ErrorAction SilentlyContinue}}

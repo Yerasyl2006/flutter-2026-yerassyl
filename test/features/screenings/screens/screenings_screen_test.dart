@@ -6,6 +6,29 @@ import 'package:campus_screen/features/screenings/data/fake_screening_repository
 import '../../../widget_support.dart';
 
 void main() {
+  testWidgets('Overview shows totals and opens the nearest program', (
+    tester,
+  ) async {
+    final repository = FakeScreeningRepository();
+    final first = await repository.create(
+      meeting(start: DateTime(2099, 1, 10), end: DateTime(2099, 1, 10, 20)),
+    );
+    await repository.create(
+      meeting(start: DateTime(2099, 2, 10), status: 'cancelled'),
+    );
+    final state = await pumpCampus(tester, meetings: repository);
+    await tester.tap(find.text('Встречи'));
+    await tester.pumpAndSettle();
+    expect(find.text('БЛИЖАЙШИЙ ПРОСМОТР'), findsOneWidget);
+    expect(find.text('Смотрим Under the Dome'), findsOneWidget);
+    expect(state.screenings.plannedBudget, 6000);
+    await tester.ensureVisible(find.text('Программа встречи'));
+    await tester.tap(find.text('Программа встречи'));
+    await tester.pumpAndSettle();
+    expect(find.text('Программа встречи'), findsOneWidget);
+    expect(find.text(first.venue), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('Screenings 503 offers working Retry', (tester) async {
     await pumpCampus(
       tester,
@@ -26,7 +49,7 @@ void main() {
     await pumpCampus(tester);
     await tester.tap(find.text('Встречи'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Выбрать сериал').first);
+    await tester.tap(find.text('Выбрать фильм').first);
     await tester.pumpAndSettle();
     expect(find.text('Что посмотрим?'), findsOneWidget);
   });
@@ -46,6 +69,15 @@ void main() {
     );
     await pumpCampus(tester, meetings: repository);
     await tester.tap(find.text('Встречи'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Under the Dome'),
+      500,
+      scrollable: find.descendant(
+        of: find.byKey(const Key('screenings-scroll')),
+        matching: find.byType(Scrollable),
+      ),
+    );
     await tester.pumpAndSettle();
     final first = tester.getTopLeft(find.text('Under the Dome'));
     final second = tester.getTopLeft(find.text('Game of Thrones'));

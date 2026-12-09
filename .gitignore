@@ -55,3 +55,6 @@ backend/db.json
 release/*.apk
 release/*symbols.zip
 *.log
+
+# Local API credentials; never publish these files.
+env/*.local.json

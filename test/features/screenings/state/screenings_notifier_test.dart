@@ -9,6 +9,52 @@ import '../data/controlled_screening_repository.dart';
 import '../../../fixtures.dart';
 
 void main() {
+  test(
+    'Overview totals include all statuses independently of filter',
+    () async {
+      final repo = FakeScreeningRepository();
+      await repo.create(meeting().copyWith(budget: 7500));
+      await repo.create(meeting(status: 'completed').copyWith(budget: 9000));
+      await repo.create(meeting(status: 'cancelled').copyWith(budget: 4000));
+      final state = ScreeningsNotifier(repo, FakeShowRepository());
+      await state.load();
+      state.setFilter('cancelled');
+      expect(state.plannedCount, 1);
+      expect(state.completedCount, 1);
+      expect(state.plannedBudget, 7500);
+      expect(state.items.single.status, 'cancelled');
+      state.dispose();
+    },
+  );
+  test(
+    'Next screening excludes past and cancelled, includes exact start',
+    () async {
+      final now = DateTime(2027, 1, 10, 18);
+      final repo = FakeScreeningRepository();
+      await repo.create(meeting(start: now.subtract(const Duration(days: 1))));
+      await repo.create(meeting(start: now, status: 'cancelled'));
+      await repo.create(meeting(start: now.add(const Duration(days: 2))));
+      final expected = await repo.create(meeting(start: now));
+      final state = ScreeningsNotifier(repo, FakeShowRepository());
+      await state.load();
+      state.setFilter('completed');
+      expect(state.nextUpcoming(now)?.id, expected.id);
+      expect(state.nextUpcoming(now.add(const Duration(days: 3))), isNull);
+      state.dispose();
+    },
+  );
+  test('Empty overview does not invent a next screening or budget', () async {
+    final state = ScreeningsNotifier(
+      FakeScreeningRepository(),
+      FakeShowRepository(),
+    );
+    await state.load();
+    expect(state.plannedCount, 0);
+    expect(state.completedCount, 0);
+    expect(state.plannedBudget, 0);
+    expect(state.nextUpcoming(DateTime(2027)), isNull);
+    state.dispose();
+  });
   test('CRUD reloads authoritative answer', () async {
     final state = ScreeningsNotifier(
       FakeScreeningRepository(),

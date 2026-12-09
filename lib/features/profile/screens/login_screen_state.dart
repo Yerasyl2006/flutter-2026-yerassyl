@@ -45,21 +45,13 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   List<Widget> _fields(AuthNotifier auth) => [
-    const Align(
-      alignment: Alignment.centerLeft,
-      child: CircleAvatar(
-        radius: 36,
-        child: Icon(Icons.local_movies_outlined, size: 36),
-      ),
+    const ClubHero(
+      label: 'ТВОЙ СТУДЕНЧЕСКИЙ КИНОКЛУБ',
+      title: 'CampusScreen',
+      subtitle:
+          'Хорошая история. Своя компания.\nПланируйте вечера, которые запомнятся.',
     ),
-    const SizedBox(height: 28),
-    Text('CampusScreen', style: Theme.of(context).textTheme.headlineLarge),
-    const SizedBox(height: 12),
-    Text(
-      'Хорошая история. Своя компания.',
-      style: Theme.of(context).textTheme.titleMedium,
-    ),
-    const SizedBox(height: 36),
+    const SizedBox(height: 32),
     TextFormField(
       key: const Key('email'),
       controller: _email,

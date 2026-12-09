@@ -14,8 +14,9 @@ import 'core/widgets/home_shell.dart';
 import 'features/catalogue/data/show_repository.dart';
 import 'features/catalogue/data/fake_show_repository.dart';
 import 'features/catalogue/data/http_show_repository.dart';
+import 'features/catalogue/data/omdb_show_repository.dart';
 import 'features/catalogue/models/show_item.dart';
-import 'features/catalogue/screens/show_detail_screen.dart';
+import 'features/catalogue/screens/show_detail_loader.dart';
 import 'features/catalogue/state/catalogue_notifier.dart';
 import 'features/screenings/data/screening_repository.dart';
 import 'features/screenings/data/fake_screening_repository.dart';
@@ -51,6 +52,17 @@ Future<void> main() async {
   final ShowRepository shows =
       Env.fakes
           ? FakeShowRepository()
+          : Env.catalogue == 'www.omdbapi.com'
+          ? OmdbShowRepository(
+            ApiClient(
+              client,
+              host: Env.catalogue,
+              secureStore: secure,
+              authenticated: false,
+            ),
+            JsonCache(),
+            apiKey: Env.omdbKey,
+          )
           : HttpShowRepository(
             ApiClient(
               client,
@@ -104,14 +116,41 @@ class CampusScreenApp extends StatelessWidget {
     useMaterial3: true,
     brightness: brightness,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xffB34435),
+      seedColor: const Color(0xff4856C8),
       brightness: brightness,
     ),
     scaffoldBackgroundColor:
         brightness == Brightness.light
-            ? const Color(0xffF5F3F8)
-            : const Color(0xff121420),
-    cardTheme: const CardTheme(
+            ? const Color(0xffF4F6FF)
+            : const Color(0xff111525),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor:
+          brightness == Brightness.light
+              ? Colors.white
+              : const Color(0xff1C2235),
+      indicatorColor:
+          brightness == Brightness.light
+              ? const Color(0xffE7E9FC)
+              : const Color(0xff3A416B),
+      elevation: 0,
+      height: 72,
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 17),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+    ),
+    cardTheme: CardTheme(
+      color:
+          brightness == Brightness.light
+              ? Colors.white
+              : const Color(0xff1C2235),
+      surfaceTintColor: Colors.transparent,
       margin: EdgeInsets.zero,
       elevation: 0,
       shape: RoundedRectangleBorder(
@@ -120,12 +159,36 @@ class CampusScreenApp extends StatelessWidget {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
+      fillColor:
+          brightness == Brightness.light
+              ? Colors.white
+              : const Color(0xff1C2235),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide.none,
       ),
     ),
-    appBarTheme: const AppBarTheme(centerTitle: false),
+    appBarTheme: AppBarTheme(
+      centerTitle: false,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      toolbarHeight: 72,
+      backgroundColor:
+          brightness == Brightness.light
+              ? const Color(0xffF4F6FF)
+              : const Color(0xff111525),
+      titleTextStyle: TextStyle(
+        fontFamily: 'Roboto',
+        fontSize: 23,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -.6,
+        color:
+            brightness == Brightness.light
+                ? const Color(0xff20263F)
+                : const Color(0xffE9EBF9),
+      ),
+    ),
   );
   @override
   Widget build(BuildContext context) {
@@ -145,7 +208,10 @@ class CampusScreenApp extends StatelessWidget {
       onGenerateRoute: (settings) {
         final args = settings.arguments;
         final Widget page = switch (settings.name) {
-          Routes.show when args is ShowItem => ShowDetailScreen(show: args),
+          Routes.show when args is ShowItem => ShowDetailLoader(
+            id: args.id,
+            load: context.read<CatalogueNotifier>().details,
+          ),
           Routes.form when args is ShowItem => ScreeningFormScreen(show: args),
           Routes.form when args is Screening => ScreeningFormScreen(
             screening: args,

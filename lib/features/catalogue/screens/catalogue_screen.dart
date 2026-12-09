@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/routes.dart';
+import '../../../core/widgets/club_hero.dart';
 import '../../../core/widgets/state_panel.dart';
 import '../../../core/widgets/formatters.dart';
 import '../models/show_item.dart';

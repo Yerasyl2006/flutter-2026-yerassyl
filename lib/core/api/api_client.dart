@@ -40,7 +40,7 @@ class ApiClient {
   }) async {
     if (host.isEmpty) {
       throw const ValidationException(
-        'Настройте API_HOST для сервера поездок. См. README.',
+        'Настройте API_HOST для сервера встреч. См. README.',
       );
     }
     final request = http.Request(

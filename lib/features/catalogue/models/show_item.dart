@@ -46,6 +46,42 @@ class ShowItem {
           premiere == null ? null : JsonFields.date(j, 'premiered', 'Show'),
     );
   }
+  factory ShowItem.fromOmdb(Map<String, dynamic> j) {
+    final imdb = JsonFields.read<String>(j, 'imdbID', 'OMDb');
+    if (!RegExp(r'^tt[0-9]{7,}$').hasMatch(imdb)) {
+      throw const FormatException('OMDb.imdbID: неверный формат');
+    }
+    String? optional(String field) {
+      final value = JsonFields.read<String?>(j, field, 'OMDb');
+      return value == null || value == 'N/A' ? null : value;
+    }
+
+    final ratings = JsonFields.read<List?>(j, 'Ratings', 'OMDb') ?? [];
+    ShowRating rating = const ShowRating(null);
+    for (final raw in ratings) {
+      final item = raw as Map<String, dynamic>;
+      if (item['Source'] == 'Internet Movie Database') {
+        rating = ShowRating.fromOmdb(item);
+      }
+    }
+    final genre = optional('Genre');
+    final year = int.tryParse(
+      (optional('Year') ?? '').split(RegExp('[^0-9]')).first,
+    );
+    return ShowItem(
+      id: int.parse(imdb.substring(2)),
+      name: JsonFields.read<String>(j, 'Title', 'OMDb'),
+      genres: List.unmodifiable(
+        genre == null ? <String>[] : genre.split(',').map((e) => e.trim()),
+      ),
+      rating: rating,
+      url: 'https://www.imdb.com/title/$imdb/',
+      summary: optional('Plot') ?? '',
+      image: optional('Poster'),
+      runtime: int.tryParse((optional('Runtime') ?? '').split(' ').first),
+      premiered: year == null ? null : DateTime(year),
+    );
+  }
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,

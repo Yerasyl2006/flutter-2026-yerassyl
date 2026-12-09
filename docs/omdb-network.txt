@@ -1,0 +1,8 @@
+09.12.2026: actual HTTPS requests to www.omdbapi.com with the supplied local API key.
+GET /?i=tt3896198&plot=full: HTTP 200, Response=True, Guardians of the Galaxy: Vol. 2, Ratings: 3 nested entries.
+GET /?s=Batman&page=1: HTTP 200, Response=True, totalResults=651.
+GET /?i=tt0000000: HTTP 200, Response=False, Error=Error getting data.
+Access-Control-Allow-Origin: * on the checked responses.
+The raw detail body is docs/omdb-detail-response.json; it contains no API key.
+Repository/mapping/error/cache behavior is tested offline with MockClient in test/features/catalogue/data/omdb_show_repository_test.dart.
+These HTTPS requests are not Postman screenshots and do not prove physical-phone release testing.

@@ -6,6 +6,7 @@ import '../../../core/state/load_state.dart';
 import '../../../core/widgets/state_panel.dart';
 import '../../../core/widgets/formatters.dart';
 import '../models/screening.dart';
+import '../widgets/screenings_overview.dart';
 import '../state/screenings_notifier.dart';
 
 part 'screenings_screen_state.dart';

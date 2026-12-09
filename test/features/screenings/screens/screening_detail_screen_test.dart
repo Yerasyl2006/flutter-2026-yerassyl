@@ -13,7 +13,8 @@ void main() {
     await pumpCampus(tester, meetings: repository);
     await tester.tap(find.text('Встречи'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Under the Dome'));
+    await tester.ensureVisible(find.text('Программа встречи'));
+    await tester.tap(find.text('Программа встречи'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Изменить встречу'),
